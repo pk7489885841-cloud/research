@@ -1,0 +1,1089 @@
+﻿
+@font-face {
+    font-family: "Content Font";
+    src: url("https://aresstorageaccount.blob.core.windows.net/applicationcontainer/font_family/ford.cardealerships.com/ford-regular.woff2");
+}
+
+body {
+    font-family: "Content Font", sans-serif;
+}
+
+:root {
+    --ford-blue: #003478;
+    --ford-blue-secondary: #0066CC;
+    --ford-accent: #00A3E0;
+    --ford-blue-d: #002654;
+    --ford-dark: #0E1116;
+    --ford-dark-2: #1A2332;
+
+    --ink: var(--ford-dark);
+    --text: #1F2937;
+    --muted: #6B7280;
+    --line: #E5E7EB;
+    --line-2: #F4F4F4;
+    --bg: #FFFFFF;
+    --bg-soft: #F4F4F4;
+
+    --radius-sm: 6px;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --pill: 999px;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .04), 0 2px 8px rgba(0, 0, 0, .04);
+    --shadow: 0 4px 12px rgba(0, 0, 0, .06), 0 12px 32px rgba(0, 0, 0, .06);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, .16);
+
+    --t-fast: .2s cubic-bezier(.22, 1, .36, 1);
+    --t: .45s cubic-bezier(.22, 1, .36, 1);
+    --t-slow: .7s cubic-bezier(.22, 1, .36, 1);
+}
+
+html,
+body {
+    margin: 0;
+    /* clip (not hidden) so position:sticky still works for descendants */
+    overflow-x: clip;
+}
+
+/* ---------- Base ---------- */
+.fr-page,
+.fr-page * {
+    box-sizing: border-box;
+}
+
+.fr-page {
+    font-family: "Content Font", sans-serif;
+    color: #333;
+    background: #fff;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0;
+}
+
+.fr-page h1,
+.fr-page h2,
+.fr-page h3,
+.fr-page h4,
+.fr-page h5,
+.fr-page h6 {
+    font-family: "Content Font", sans-serif;
+    /* color: var(--ink); */
+    margin: 0 0 .4em;
+    letter-spacing: -0.015em;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.fr-page p {
+    margin: 0 0 1em;
+}
+
+.fr-page a {
+    color: var(--ford-blue-secondary);
+    text-decoration: none;
+    transition: 0.3s ease-in-out;
+}
+
+.fr-page a:hover {
+    color: var(--ford-blue-d);
+}
+
+.fr-page img {
+    max-width: 100%;
+    display: block;
+}
+
+.fr-container {
+    max-width: 1340px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+@media (max-width: 575px) {
+    .fr-container {
+        padding: 0 16px;
+    }
+}
+
+/* ---------- Theme Buttons (shared across pages) ----------
+   Base: .theme-btn Ã¢â‚¬â€ rounded-rectangle shape, bold label.
+   Variants: .primary-btn (filled blue) Ã‚Â· .secondary-btn (outline blue) Ã‚Â· .light-btn (filled white).
+   Size: .theme-btn-sm for compact use (header, section actions).
+   Use these in templates, grids, modals Ã¢â‚¬â€ wherever a CTA is needed.
+   ------------------------------------------------------------ */
+.theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 30px;
+    border-radius: 30px;
+    border: 2px solid transparent;
+    background: transparent;
+    font-family: inherit;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: .2px;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .3s ease-in-out;
+}
+
+.theme-btn:disabled,
+.theme-btn.is-disabled {
+    opacity: .5;
+    pointer-events: none;
+}
+
+.theme-btn:focus-visible {
+    outline: 2px solid var(--ford-blue-secondary);
+    outline-offset: 2px;
+}
+
+/* Filled blue */
+.theme-btn.primary-btn {
+    background: var(--ford-blue-secondary);
+    border-color: var(--ford-blue-secondary);
+    color: #fff !important;
+}
+
+.theme-btn.primary-btn:hover {
+    background: #fff;
+    border-color: var(--ford-blue-secondary);
+    color: var(--ford-blue-secondary) !important;
+}
+
+/* Outlined blue (white inside, blue border + label) */
+.theme-btn.secondary-btn {
+    background: #fff;
+    border-color: var(--ford-blue-secondary);
+    color: var(--ford-blue-secondary) !important;
+}
+
+.theme-btn.secondary-btn:hover {
+    background: var(--ford-blue-secondary);
+    border-color: var(--ford-blue-secondary);
+    color: #fff !important;
+}
+
+/* Solid white Ã¢â‚¬â€ for placement on dark backgrounds */
+.theme-btn.light-btn {
+    background: #fff;
+    border-color: #fff;
+    color: var(--ford-dark) !important;
+}
+
+.theme-btn.light-btn:hover {
+    background: #f4f4f4;
+    border-color: #f4f4f4;
+    color: var(--ford-dark) !important;
+}
+
+/* Compact size */
+.theme-btn-sm {
+    padding: 9px 20px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+/* Full-width inside grids */
+.theme-btn.is-block {
+    display: flex;
+    width: 100%;
+}
+
+
+.fr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: var(--pill);
+    background: var(--ford-dark);
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0;
+    border: 1.5px solid var(--ford-dark);
+    cursor: pointer;
+    transition: all var(--t);
+    white-space: nowrap;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.fr-btn:hover {
+    background: var(--ford-dark-2);
+    border-color: var(--ford-dark-2);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.fr-btn-primary {
+    background: var(--ford-dark);
+    border-color: var(--ford-dark);
+}
+
+.fr-btn-primary:hover {
+    background: var(--ford-dark-2);
+    border-color: var(--ford-dark-2);
+}
+
+.fr-btn-outline {
+    background: transparent;
+    color: var(--ford-dark) !important;
+    border-color: var(--ford-dark);
+}
+
+.fr-btn-outline:hover {
+    background: var(--ford-dark);
+    color: #fff !important;
+}
+
+.fr-btn-light {
+    background: #fff;
+    color: var(--ford-dark) !important;
+    border-color: #fff;
+}
+
+.fr-btn-light:hover {
+    background: #f4f4f4;
+    border-color: #f4f4f4;
+    color: var(--ford-dark) !important;
+}
+
+.fr-btn-ghost {
+    background: transparent;
+    color: var(--ford-dark) !important;
+    border-color: transparent;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.fr-btn-ghost:hover {
+    background: transparent;
+    color: var(--ford-blue-secondary) !important;
+    border-color: transparent;
+    transform: none;
+    box-shadow: none;
+}
+
+.fr-btn-sm {
+    padding: 10px 20px;
+    font-size: 13px;
+}
+
+
+.fr-topbar {
+    background: #f2f2f2;
+    color: var(--ford-dark);
+    font-size: 13px;
+    padding: 8px 0;
+}
+
+.fr-topbar a {
+    color: var(--ford-dark);
+    text-decoration: none;
+    transition: opacity var(--t-fast), transform var(--t-fast);
+}
+
+.fr-topbar a:hover {
+    color: var(--ford-dark);
+    opacity: .8;
+}
+
+/* Brand-colored social icons on white circles, hovering pops them up */
+.fr-topbar-socials {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.fr-topbar-socials a {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    transition: transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.fr-topbar-socials a:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .2);
+    opacity: 1;
+    color: #fff;
+}
+
+.fr-topbar-socials svg {
+    width: 14px;
+    height: 14px;
+}
+
+.fr-topbar-socials a[aria-label="Facebook"] {
+    background: #1877F2;
+}
+
+.fr-topbar-socials a[aria-label="Instagram"] {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.fr-topbar-socials a[aria-label="X (Twitter)"] {
+    background: #000;
+}
+
+.fr-topbar-socials a[aria-label="YouTube"] {
+    background: #FF0000;
+}
+
+.fr-topbar-info {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.fr-topbar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.fr-topbar-link svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    opacity: .85;
+}
+
+@media (max-width: 575px) {
+    .fr-topbar {
+        font-size: 12px;
+        padding: 6px 0;
+    }
+
+    .fr-topbar-info {
+        gap: 12px;
+    }
+
+    .fr-topbar-address-text {
+        display: none;
+    }
+}
+
+/* ---------- Header ----------
+   Structure is Bootstrap's .navbar.navbar-expand-lg component. These rules
+   only override the visual look (blur, height, brand/nav typography, round
+   burger, mobile-overlay menu) Ã¢â‚¬â€ responsive show/hide is Bootstrap's job.
+   ----------------------------------------------------------------------- */
+.fr-header {
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+
+.fr-header .navbar {
+    min-height: 72px;
+}
+
+.fr-logo {
+    font-weight: 800;
+    color: var(--ink);
+    font-size: 16px;
+    letter-spacing: -.01em;
+    text-transform: none;
+}
+
+.fr-logo img {
+    height: 18px;
+    width: auto;
+}
+
+.fr-logo strong {
+    color: var(--ink);
+}
+
+.fr-logo span {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 13px;
+}
+
+/* Nav links: square underline-on-hover style */
+.fr-nav .navbar-nav {
+    gap: 0;
+}
+
+.fr-nav .nav-item {
+    padding: 0 8px;
+}
+
+.fr-nav .nav-item .nav-link {
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 16px 2px;
+    border-radius: 0;
+    border-bottom: 2px solid transparent;
+    transition: color var(--t-fast), border-color var(--t-fast);
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+.fr-nav .nav-link:hover,
+.fr-nav .nav-link:focus {
+    border-bottom-color: var(--ford-blue-secondary);
+    background: transparent;
+    color: var(--ford-blue-secondary);
+}
+
+.fr-nav .nav-link.is-active,
+.fr-nav .nav-link.active {
+    border-bottom-color: var(--ford-dark);
+    font-weight: 700;
+}
+
+/* Round burger toggle.
+   Note: do NOT set `display` outside the mobile media query Ã¢â‚¬â€ that would tie
+   Bootstrap's `.navbar-expand-lg .navbar-toggler { display: none }` on
+   specificity and (since this file loads after Bootstrap) the burger would
+   end up visible on desktop. */
+.fr-mobile-toggle.navbar-toggler {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: var(--pill);
+    background: #fff;
+    cursor: pointer;
+    padding: 0;
+}
+
+.fr-mobile-toggle.navbar-toggler:focus,
+.fr-mobile-toggle.navbar-toggler:focus-visible {
+    box-shadow: none;
+    outline: none;
+}
+
+.fr-mobile-toggle span,
+.fr-mobile-toggle span::before,
+.fr-mobile-toggle span::after {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--ink);
+    position: relative;
+}
+
+.fr-mobile-toggle span::before {
+    position: absolute;
+    top: -6px;
+}
+
+.fr-mobile-toggle span::after {
+    position: absolute;
+    top: 6px;
+}
+
+/* Mobile: collapsed nav opens as an absolute overlay below the navbar */
+@media (max-width: 991.98px) {
+    .fr-mobile-toggle.navbar-toggler {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .fr-nav.navbar-collapse {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        z-index: 99;
+    }
+
+    .fr-nav.navbar-collapse .navbar-nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .fr-nav.navbar-collapse .nav-item {
+        padding: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .fr-nav.navbar-collapse .nav-item:last-child {
+        border-bottom: none;
+    }
+
+    .fr-nav.navbar-collapse .nav-link {
+        display: block;
+        padding: 14px 24px;
+        border-radius: 0;
+        border-bottom: none;
+    }
+
+    .fr-nav.navbar-collapse .nav-link.is-active,
+    .fr-nav.navbar-collapse .nav-link.active,
+    .fr-nav.navbar-collapse .nav-link:hover {
+        background: var(--bg-soft);
+        border-left: 3px solid var(--ford-blue-secondary);
+        padding-left: 21px;
+    }
+}
+
+@media (max-width: 575px) {
+    .fr-header .navbar {
+        min-height: 60px;
+    }
+
+    .fr-logo {
+        font-size: 14px;
+    }
+
+    .fr-logo img {
+        height: 16px;
+    }
+
+    .fr-logo span {
+        font-size: 11px;
+    }
+
+    .fr-mobile-toggle.navbar-toggler {
+        width: 36px;
+        height: 36px;
+    }
+
+    .fr-hero {
+        padding: 40px 0 32px;
+    }
+}
+
+/* ---------- HERO ---------- */
+.fr-hero {
+    position: relative;
+    background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(0, 52, 120, .12), transparent 60%),
+        linear-gradient(180deg, #fff 0%, #f8fafc 100%);
+    padding: 72px 0 56px;
+}
+
+.fr-hero h1 {
+    font-size: clamp(1.75rem, 5vw, 3.8rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    max-width: 920px;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 575px) {
+    .fr-hero h1 {
+        font-size: 1.75rem;
+        line-height: 1.15;
+    }
+
+    .fr-hero h1 br {
+        display: none;
+    }
+}
+
+.fr-hero h1 em {
+    font-style: normal;
+    color: var(--ford-blue);
+}
+
+.fr-hero p {
+    font-size: clamp(16px, 1.4vw, 18px);
+    color: var(--muted);
+    max-width: 620px;
+    margin-bottom: 28px;
+}
+
+/* Hero CTA row Ã¢â‚¬â€ flex/gap/wrap come from Bootstrap utilities in HTML. */
+
+/* ---------- Year Section ---------- */
+#models {
+    background: var(--bg-soft);
+    padding-bottom: 24px;
+}
+
+.fr-year-section {
+    padding: 56px 0;
+    border-top: 1px solid var(--line);
+}
+
+.fr-year-section:first-of-type {
+    border-top: none;
+}
+
+/* Year section heading row Ã¢â‚¬â€ flex layout comes from Bootstrap utilities in HTML.
+   This class only carries the typography for h2/.meta. */
+.fr-year-head h2 {
+    font-size: 32px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin: 0;
+}
+
+.fr-year-head h2 .yr {
+    color: var(--ford-blue-secondary);
+    font-feature-settings: "tnum";
+}
+
+.fr-year-head .meta {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.fr-year-head .meta strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* ---------- Card Grid (premium Ford layout) ---------- */
+.fr-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+@media (min-width: 1400px) {
+    .fr-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 991px) {
+    .fr-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 575px) {
+    .fr-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.fr-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform var(--t-fast), box-shadow var(--t);
+    height: 100%;
+}
+
+.fr-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.fr-card .info {
+    display: contents;
+}
+
+.fr-card .info .name {
+    order: -1;
+    margin: 0;
+    padding: 16px 24px 16px;
+    display: block;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+}
+
+.fr-card .info .name .name-year,
+.fr-card .info .name .name-model {
+    display: inline;
+    font-size: clamp(17px, 1.8vw, 20px);
+    font-weight: 700;
+    color: var(--ford-dark);
+}
+
+.fr-card .info .name .name-model::before {
+    content: " ";
+}
+
+.fr-card .img {
+    order: 0;
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    margin: 0 24px;
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+}
+
+.fr-card .img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+    display: block;
+}
+
+.fr-card:hover .img img {
+    transform: scale(1.04);
+}
+
+.fr-card .img::after {
+    display: none;
+}
+
+.fr-card .badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    background: var(--bg);
+    color: var(--ford-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    text-transform: uppercase;
+    box-shadow: 0 2px 8px rgba(14, 17, 22, .12);
+    transition: transform var(--t-fast);
+}
+
+.fr-card:hover .badge {
+    transform: translateY(-1px);
+}
+
+.fr-card .year-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    font-weight: 700;
+    border-radius: var(--pill);
+    letter-spacing: .3px;
+    width: 50px;
+    text-align: center;
+}
+
+.fr-card .info .price {
+    order: 1;
+    margin: 0;
+    padding: 18px 24px 0;
+    display: block;
+    text-align: left;
+    line-height: 1.4;
+}
+
+.fr-card .info .price .price-label {
+    font-size: 15px;
+    color: var(--text);
+    margin: 0;
+    font-weight: 400;
+}
+
+.fr-card .info .price .price-amount {
+    font-weight: 700;
+    color: var(--ford-dark);
+    font-size: inherit;
+    letter-spacing: -0.01em;
+    margin-left: 0.35em;
+    margin-top: 0;
+}
+
+.fr-card .fr-card-link {
+    order: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% - 48px);
+    margin: 20px 24px 24px;
+    padding: 10px 24px;
+    background: var(--ford-blue);
+    border: 1.5px solid var(--ford-blue);
+    border-radius: var(--pill);
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 13px;
+    border-top: none;
+    transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.fr-card .fr-card-arrow {
+    display: none;
+}
+
+.fr-card:hover .fr-card-link {
+    background: var(--ford-blue-d);
+    border-color: var(--ford-blue-d);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 52, 120, 0.28);
+    color: #fff !important;
+}
+
+@media (max-width: 767px) {
+    .fr-card .info .name {
+        padding: 14px 20px 14px;
+    }
+
+    .fr-card .img {
+        margin: 0 20px;
+    }
+
+    .fr-card .info .price {
+        padding: 16px 20px 0;
+    }
+
+    .fr-card .fr-card-link {
+        width: calc(100% - 40px);
+        margin: 16px 20px 20px;
+    }
+}
+
+/* ---------- Body type filter chips ---------- */
+.fr-filterbar {
+    position: sticky;
+    top: 72px;
+    z-index: 90;
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+}
+
+@media (max-width: 575px) {
+    .fr-filterbar {
+        top: 60px;
+    }
+}
+
+.fr-filterbar-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+    justify-content: center;
+    -webkit-overflow-scrolling: touch;
+}
+
+.fr-filterbar-row::-webkit-scrollbar {
+    display: none;
+}
+
+/* On narrower screens the chips would otherwise center and clip on each side;
+   left-align so the user can swipe through them. */
+@media (max-width: 991px) {
+    .fr-filterbar-row {
+        justify-content: flex-start;
+        padding-bottom: 4px;
+    }
+}
+
+.fr-chip {
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--pill);
+    background: #fff;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--t-fast);
+    font-family: inherit;
+}
+
+.fr-chip:hover {
+    border-color: var(--ford-dark);
+}
+
+.fr-chip.is-active {
+    background: var(--ford-dark);
+    color: #fff;
+    border-color: var(--ford-dark);
+}
+
+/* ---------- Footer (minimal: brand Ã‚Â· copyright+address Ã‚Â· legal links) ---------- */
+.fr-footer {
+    background: #f2f2f2;
+    color: var(--ford-dark);
+    margin-top: 56px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.fr-footer-row {
+    padding: 30px 0;
+}
+
+.fr-footer-brand img {
+    height: 22px;
+    width: auto;
+}
+
+.fr-footer-brand strong {
+    color: var(--ford-dark);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.005em;
+}
+
+.fr-footer-info {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.fr-footer-info .fr-footer-sep {
+    margin: 0 6px;
+    color: var(--line);
+}
+
+.fr-footer-legal a {
+    color: var(--ford-dark);
+    font-weight: 500;
+    transition: color var(--t-fast);
+}
+
+.fr-footer-legal a:hover {
+    color: var(--ford-blue-secondary);
+}
+
+@media (max-width: 767px) {
+    .fr-footer { text-align: center; }
+    .fr-footer-row { gap: 10px !important; justify-content: center !important; }
+    .fr-footer-info .fr-footer-sep { display: none; }
+    .fr-footer-info span { display: block; }
+}
+
+/* =============================================================
+   Featured vehicle card (test layout â€” Ford.com inspired)
+   Single col-md-4 card with image, name + pricing, dual link CTAs
+   ============================================================= */
+.fr-featured-sec {
+    padding: 32px 0 0;
+}
+
+.fr-featured-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(14, 17, 22, 0.06);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.fr-featured-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(14, 17, 22, 0.12);
+}
+
+.fr-featured-card-img {
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+}
+
+.fr-featured-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.fr-featured-card-body {
+    padding: 1.5rem 1.5rem 1.75rem;
+}
+
+.fr-featured-card-name {
+    font-family: Figtree, Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--ford-dark);
+    margin: 0;
+    line-height: 1.1;
+}
+
+.fr-featured-card-name span {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.fr-featured-card-price {
+    line-height: 1.35;
+    font-size: 0.95rem;
+    color: var(--ford-dark);
+}
+
+.fr-featured-card-price .price-row {
+    white-space: nowrap;
+}
+
+.fr-featured-card-price .price-label {
+    margin-right: 4px;
+}
+
+.fr-featured-card-price .price-amount {
+    font-weight: 700;
+}
+
+.fr-featured-card-price .price-shown {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.fr-featured-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ford-blue-secondary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.fr-featured-card-link:hover {
+    color: var(--ford-blue-d);
+}
+
+.fr-featured-card-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .25s ease;
+}
+
+.fr-featured-card-arrow svg {
+    width: 20px;
+    height: 20px;
+}
+
+.fr-featured-card-link:hover .fr-featured-card-arrow {
+    transform: translateX(3px);
+}
+
+@media (max-width: 575px) {
+    .fr-featured-card-name { font-size: 1.5rem; }
+    .fr-featured-card-body { padding: 1.25rem; }
+    .fr-featured-card-actions { gap: 1rem !important; }
+}
